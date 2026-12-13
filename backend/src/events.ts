@@ -73,6 +73,9 @@ export function eventRoutes(db: Database) {
   });
 
   router.delete('/:id', requireAdmin, (req, res) => {
+        if (db.prepare('SELECT id FROM bookings WHERE eventId = ?').get(req.params.id)) {
+      return res.status(409).json({ error: 'This event has bookings, so it cannot be deleted' });
+    }
     const { changes } = db.prepare('DELETE FROM events WHERE id = ?').run(req.params.id);
     if (!changes) return res.status(404).json({ error: 'Event not found' });
     res.status(204).end();
