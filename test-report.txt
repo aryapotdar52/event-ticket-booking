@@ -1,0 +1,56 @@
+
+> backend@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/aryap/OneDrive/Desktop/event-ticket-booking/backend
+
+ ✓ tests/seats.test.ts > add seats > lets the admin add seats 289ms
+ ✓ tests/booking.test.ts > booking > books tickets and reduces seats 315ms
+ ✓ tests/booking.test.ts > booking > rejects a ticket count of 0 10ms
+ ✓ tests/delete.test.ts > does not delete an event that has bookings 70ms
+ ✓ tests/seats.test.ts > add seats > stops a normal user 13ms
+ ✓ tests/seats.test.ts > add seats > rejects a seat count of 0 12ms
+ ✓ tests/seats.test.ts > add seats > rejects a seat count of -1 12ms
+ ✓ tests/seats.test.ts > add seats > rejects a seat count of 1.5 16ms
+ ✓ tests/seats.test.ts > add seats > rejects a seat count of "5" 11ms
+ ✓ tests/seats.test.ts > add seats > says when an event is not found 11ms
+ ✓ tests/booking.test.ts > booking > rejects a ticket count of -1 15ms
+ ✓ tests/booking.test.ts > booking > rejects a ticket count of 1.5 13ms
+ ✓ tests/booking.test.ts > booking > rejects a ticket count of "2" 9ms
+ ✓ tests/booking.test.ts > booking > rejects more tickets than seats 8ms
+ ✓ tests/booking.test.ts > booking > rejects a past event 10ms
+ ✓ tests/booking.test.ts > booking > says when an event is not found 12ms
+ ✓ tests/booking.test.ts > booking > needs a login 10ms
+ ✓ tests/auth.test.ts > auth > registers a user 444ms
+ ✓ tests/search.test.ts > search > finds by name 65ms
+ ✓ tests/search.test.ts > search > finds by venue 11ms
+ ✓ tests/search.test.ts > search > finds by category 8ms
+ ✓ tests/search.test.ts > search > finds by date range 8ms
+ ✓ tests/search.test.ts > search > finds by price range 10ms
+ ✓ tests/cancel.test.ts > my bookings and cancel > lists only my bookings 132ms
+ ✓ tests/cancel.test.ts > my bookings and cancel > cancels and gives the seats back 17ms
+ ✓ tests/cancel.test.ts > my bookings and cancel > stops another user from cancelling 13ms
+ ✓ tests/cancel.test.ts > my bookings and cancel > cannot cancel twice 19ms
+ ✓ tests/cancel.test.ts > my bookings and cancel > cannot cancel after the event starts 6ms
+ ✓ tests/cancel.test.ts > my bookings and cancel > says when a booking is not found 7ms
+ ✓ tests/cancel.test.ts > my bookings and cancel > needs a login 6ms
+ ✓ tests/auth.test.ts > auth > rejects a duplicate email 130ms
+ ✓ tests/auth.test.ts > auth > gives a token on login 251ms
+ ✓ tests/events.test.ts > events > needs a login 730ms
+ ✓ tests/auth.test.ts > auth > rejects a wrong password 260ms
+ ✓ tests/events.test.ts > events > stops a normal user from adding 472ms
+ ✓ tests/events.test.ts > events > lets the admin add 529ms
+ ✓ tests/events.test.ts > events > rejects a repeated event code 379ms
+ ✓ tests/events.test.ts > events > rejects missing details 426ms
+ ✓ tests/events.test.ts > events > lists only upcoming events 422ms
+ ✓ tests/events.test.ts > events > lets the admin update 339ms
+ ✓ tests/events.test.ts > events > rejects an update to a used code 363ms
+ ✓ tests/events.test.ts > events > lets the admin delete 386ms
+ ✓ tests/events.test.ts > events > says when an event is not found 394ms
+
+ Test Files  7 passed (7)
+      Tests  43 passed (43)
+   Start at  18:07:30
+   Duration  5.72s (tests 51%, import 47%, transform 2%, worker 1%)
+
