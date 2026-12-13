@@ -18,5 +18,14 @@ export function createDb(file: string) {
     price REAL NOT NULL,
     seats INTEGER NOT NULL
   )`);
+    db.exec(`CREATE TABLE IF NOT EXISTS bookings (
+    id INTEGER PRIMARY KEY,
+    userId INTEGER NOT NULL,
+    eventId INTEGER NOT NULL,
+    tickets INTEGER NOT NULL,
+    totalPrice REAL NOT NULL,
+    bookedAt TEXT NOT NULL,
+    status TEXT NOT NULL
+  )`);
   return db;
 }

@@ -1,3 +1,4 @@
+import { bookEvent } from './bookings';
 import { Router } from 'express';
 import type { Database } from 'better-sqlite3';
 import { requireAdmin } from './auth';
@@ -76,6 +77,8 @@ export function eventRoutes(db: Database) {
     if (!changes) return res.status(404).json({ error: 'Event not found' });
     res.status(204).end();
   });
+
+    router.post('/:id/book', bookEvent(db));
 
   return router;
 }
