@@ -1,3 +1,4 @@
+import { bookingRoutes } from './bookings';
 import { requireLogin } from './auth';
 import { eventRoutes } from './events';
 import express from 'express';
@@ -34,8 +35,10 @@ export function createApp(db: Database, secret: string) {
     }
     res.json({ token: jwt.sign({ id: user.id, role: user.role }, secret, { expiresIn: '1d' }) });
   });
-  
+
     app.use('/api/events', requireLogin(secret), eventRoutes(db));
+
+      app.use('/api/bookings', requireLogin(secret), bookingRoutes(db));
 
   return app;
 }

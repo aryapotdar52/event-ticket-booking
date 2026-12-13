@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import type { Database } from 'better-sqlite3';
 
 export const bookEvent = (db: Database) => (req: Request, res: Response) => {
@@ -25,3 +25,38 @@ export const bookEvent = (db: Database) => (req: Request, res: Response) => {
 
   res.status(201).json(booking);
 };
+
+
+export function bookingRoutes(db: Database) {
+  const router = Router();
+
+  router.get('/me', (_req, res) => {
+    res.json(db.prepare(`SELECT b.*, e.name AS eventName, e.date AS eventDate
+      FROM bookings b JOIN events e ON e.id = b.eventId
+      WHERE b.userId = ? ORDER BY b.id DESC`).all(res.locals.user.id));
+  });
+
+  router.post('/:id/cancel', (req, res) => {
+    const booking = db.prepare(`SELECT b.*, e.date AS eventDate
+      FROM bookings b JOIN events e ON e.id = b.eventId WHERE b.id = ?`).get(req.params.id) as
+      { id: number; userId: number; eventId: number; tickets: number;
+        status: string; eventDate: string } | undefined;
+    const fail = (status: number, error: string) => res.status(status).json({ error });
+
+    if (!booking) return fail(404, 'Booking not found');
+    if (booking.userId !== res.locals.user.id) return fail(403, 'This is not your booking');
+    if (booking.status === 'cancelled') return fail(400, 'Already cancelled');
+    if (booking.eventDate <= new Date().toISOString()) return fail(400, 'Event has already started');
+
+    // Cancel and return the seats together
+    db.transaction(() => {
+      db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(booking.id);
+      db.prepare('UPDATE events SET seats = seats + ? WHERE id = ?')
+        .run(booking.tickets, booking.eventId);
+    })();
+
+    res.json(db.prepare('SELECT * FROM bookings WHERE id = ?').get(booking.id));
+  });
+
+  return router;
+}
