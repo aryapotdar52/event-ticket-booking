@@ -1,3 +1,4 @@
+import Events from './Events';
 import { useState } from 'react';
 import Auth from './Auth';
 
@@ -17,7 +18,7 @@ export default function App() {
         {token && <button onClick={() => changeToken(null)}>Log out</button>}
       </header>
       {token
-        ? <p className="mt-16 text-center text-xl">You are logged in 🎉</p>
+                ? <Events />
         : <Auth onLogin={changeToken} />}
     </div>
   );
