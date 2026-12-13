@@ -1,3 +1,5 @@
+import { requireLogin } from './auth';
+import { eventRoutes } from './events';
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -32,6 +34,8 @@ export function createApp(db: Database, secret: string) {
     }
     res.json({ token: jwt.sign({ id: user.id, role: user.role }, secret, { expiresIn: '1d' }) });
   });
+  
+    app.use('/api/events', requireLogin(secret), eventRoutes(db));
 
   return app;
 }

@@ -8,5 +8,15 @@ export function createDb(file: string) {
     password TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'user'
   )`);
+  db.exec(`CREATE TABLE IF NOT EXISTS events (
+    id INTEGER PRIMARY KEY,
+    code TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    venue TEXT NOT NULL,
+    category TEXT NOT NULL,
+    date TEXT NOT NULL,
+    price REAL NOT NULL,
+    seats INTEGER NOT NULL
+  )`);
   return db;
 }
