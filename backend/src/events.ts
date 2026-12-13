@@ -14,12 +14,35 @@ function readEvent(body: any) {
   if (!valid) return null;
   return { code, name, venue, category, date: new Date(date).toISOString(), price, seats };
 }
+// Each search word and the rule it adds
+const searchFilters: Record<string, string> = {
+  name: "name LIKE '%' || ? || '%'",
+  venue: "venue LIKE '%' || ? || '%'",
+  category: 'lower(category) = lower(?)',
+  from: 'substr(date, 1, 10) >= ?',
+  to: 'substr(date, 1, 10) <= ?',
+  minPrice: 'price >= CAST(? AS REAL)',
+  maxPrice: 'price <= CAST(? AS REAL)',
+};
 
 export function eventRoutes(db: Database) {
   const router = Router();
   const find = (id: unknown) => db.prepare('SELECT * FROM events WHERE id = ?').get(id);
   const codeUsed = (code: string, exceptId: unknown = 0) =>
     db.prepare('SELECT id FROM events WHERE code = ? AND id != ?').get(code, exceptId);
+    router.get('/search', (req, res) => {
+    const where = ['date > ?'];
+    const values = [new Date().toISOString()];
+    for (const [key, rule] of Object.entries(searchFilters)) {
+      const value = req.query[key];
+      if (typeof value === 'string' && value !== '') {
+        where.push(rule);
+        values.push(value);
+      }
+    }
+    res.json(db.prepare(`SELECT * FROM events WHERE ${where.join(' AND ')} ORDER BY date`)
+      .all(...values));
+  });
 
   router.get('/', (_req, res) => {
     res.json(db.prepare('SELECT * FROM events WHERE date > ? ORDER BY date')
