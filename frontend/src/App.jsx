@@ -1,3 +1,4 @@
+import MyBookings from './MyBookings';
 import { useState } from 'react';
 import Auth from './Auth';
 import Events from './Events';
@@ -25,6 +26,7 @@ export default function App() {
         {token && (
           <nav className="flex gap-4">
             <button onClick={() => setPage('events')}>Events</button>
+                        <button onClick={() => setPage('bookings')}>My Bookings</button>
             {roleOf(token) === 'admin' && <button onClick={() => setPage('admin')}>Manage</button>}
             <button onClick={() => changeToken(null)}>Log out</button>
           </nav>
@@ -32,6 +34,7 @@ export default function App() {
       </header>
       {!token ? <Auth onLogin={changeToken} />
         : page === 'admin' ? <Admin />
+                : page === 'bookings' ? <MyBookings />
         : <Events />}
     </div>
   );
