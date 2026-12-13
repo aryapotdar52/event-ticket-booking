@@ -80,5 +80,16 @@ export function eventRoutes(db: Database) {
 
     router.post('/:id/book', bookEvent(db));
 
+      router.post('/:id/add-seats', requireAdmin, (req, res) => {
+    const { id } = req.params;
+    const { seats } = req.body ?? {};
+    if (!find(id)) return res.status(404).json({ error: 'Event not found' });
+    if (!Number.isInteger(seats) || seats < 1) {
+      return res.status(400).json({ error: 'Seats must be a whole number, 1 or more' });
+    }
+    db.prepare('UPDATE events SET seats = seats + ? WHERE id = ?').run(seats, id);
+    res.json(find(id));
+  });
+
   return router;
 }
